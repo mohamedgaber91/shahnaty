@@ -7,6 +7,7 @@ import { Logo } from './brand';
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, Logo],
   template: `
+    @if (demo) { <div class="demo-bar">نسخة تجريبية ببيانات وهمية، لا يوجد خادم حقيقي خلف هذه الصفحة</div> }
     <header class="shell-header">
       <div class="bar">
         <a class="brand-lockup" [routerLink]="api.user() ? (api.user()!.role === 'admin' ? '/admin' : '/dashboard') : '/'">
@@ -63,6 +64,7 @@ export class App {
   api = inject(Api);
   private router = inject(Router);
   menu = signal(false);
+  demo = !!(globalThis as { __SHAHNATY_DEMO__?: boolean }).__SHAHNATY_DEMO__;
 
   constructor() {
     this.router.events.subscribe(e => {
