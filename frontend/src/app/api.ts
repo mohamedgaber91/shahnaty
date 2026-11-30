@@ -1,0 +1,56 @@
+import { Injectable, signal, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+
+export interface Profile { store_name: string; phone: string; city?: string | null; address?: string | null }
+export interface User { id: number; name: string; email: string; role: 'merchant' | 'admin'; profile: Profile | null }
+export interface Shipment {
+  id: number; reference: string; tracking_number: string; recipient_name: string; recipient_phone: string;
+  recipient_city: string; recipient_address: string; weight_kg: number; description?: string; status: string; created_at: string;
+}
+export interface Carrier { id: number; name: string; driver: string; is_active: boolean; last_test_ok: boolean; last_tested_at: string | null; has_credentials: boolean }
+
+const TOKEN_KEY = 'shahnaty_token';
+
+@Injectable({ providedIn: 'root' })
+export class Api {
+  private http = inject(HttpClient);
+  readonly user = signal<User | null>(null);
+
+  get token() { return localStorage.getItem(TOKEN_KEY); }
+
+  async restore() {
+    if (!this.token) return;
+    try { this.user.set(await firstValueFrom(this.http.get<User>('/api/me', this.auth()))); }
+    catch { localStorage.removeItem(TOKEN_KEY); this.user.set(null); }
+  }
+
+  private auth() { return { headers: { Authorization: `Bearer ${this.token}`, Accept: 'application/json' } }; }
+  private open(r: { token: string; user: User }) { localStorage.setItem(TOKEN_KEY, r.token); this.user.set(r.user); return r.user; }
+
+  async login(email: string, password: string) {
+    return this.open(await firstValueFrom(this.http.post<{ token: string; user: User }>('/api/login', { email, password })));
+  }
+  async register(body: Record<string, string>) {
+    return this.open(await firstValueFrom(this.http.post<{ token: string; user: User }>('/api/register', body)));
+  }
+  async logout() {
+    try { await firstValueFrom(this.http.post('/api/logout', {}, this.auth())); } catch { /* ignore */ }
+    localStorage.removeItem(TOKEN_KEY); this.user.set(null);
+  }
+  async saveProfile(p: Profile) { this.user.set(await firstValueFrom(this.http.put<User>('/api/profile', p, this.auth()))); }
+  shipments() { return firstValueFrom(this.http.get<Shipment[]>('/api/shipments', this.auth())); }
+  createShipment(b: Record<string, unknown>) { return firstValueFrom(this.http.post<Shipment>('/api/shipments', b, this.auth())); }
+  async labelHtml(id: number) {
+    return firstValueFrom(this.http.get(`/api/shipments/${id}/label`, { ...this.auth(), responseType: 'text' }));
+  }
+  carrier() { return firstValueFrom(this.http.get<{ carrier: Carrier | null; drivers: string[] }>('/api/admin/carrier', this.auth())); }
+  saveCarrier(b: Record<string, string>) { return firstValueFrom(this.http.put<{ carrier: Carrier }>('/api/admin/carrier', b, this.auth())); }
+  testCarrier() { return firstValueFrom(this.http.post<{ ok: boolean; carrier: Carrier }>('/api/admin/carrier/test', {}, this.auth())); }
+}
+
+export function errorText(e: unknown): string {
+  const err = (e as { error?: { message?: string; errors?: Record<string, string[]> } })?.error;
+  if (err?.errors) return Object.values(err.errors).flat().join(' ');
+  return err?.message ?? 'حدث خطأ، حاول مرة أخرى.';
+}
