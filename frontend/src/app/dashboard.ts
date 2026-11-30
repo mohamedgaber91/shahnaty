@@ -45,7 +45,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
         }
         <div class="form-actions">
           <button class="btn btn-primary" [disabled]="busy()">
-            @if (busy()) { <span class="btn-spinner"></span> جاري الإنشاء... } @else { إنشاء الشحنة وطباعة البوليصة }
+            @if (busy()) { <span class="btn-spinner"></span> جارٍ الإنشاء... } @else { إنشاء الشحنة وطباعة البوليصة }
           </button>
         </div>
       </form>
@@ -60,8 +60,8 @@ const STATUS: Record<string, { label: string; cls: string }> = {
       } @else if (shipments().length === 0) {
         <div class="empty">
           <span class="barcode"></span>
-          <h3>لسه ما في شحنات</h3>
-          <p>أول شحنة تنشئها من النموذج فوق تظهر هنا مع بوليصتها ورقم تتبعها.</p>
+          <h3>لا توجد شحنات بعد</h3>
+          <p>أول شحنة تنشئها من النموذج أعلاه تظهر هنا مع بوليصتها ورقم تتبعها.</p>
         </div>
       } @else {
         <div class="table-wrap">

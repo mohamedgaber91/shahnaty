@@ -16,7 +16,7 @@ import { Api, Carrier, errorText } from './api';
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
       <span>
         شركة الشحن الحالية <b>تجريبية (Mock)</b> — أي مفتاح يبدأ بـ <code>sandbox_</code> ينجح اختباره.
-        لما تختار الشركة الحقيقية، تنضاف لها وصلة تقنية بنفس هذه الواجهة.
+        عند اختيار الشركة الحقيقية، يُضاف لها موصّل تقني يعمل بالواجهة نفسها.
       </span>
     </div>
 
@@ -51,7 +51,7 @@ import { Api, Carrier, errorText } from './api';
             @if (saving()) { <span class="btn-spinner"></span> حفظ... } @else { حفظ }
           </button>
           <button class="btn btn-ghost" type="button" [disabled]="!carrier() || testing()" (click)="test()">
-            @if (testing()) { <span class="btn-spinner"></span> جاري الاختبار... } @else { اختبار الاتصال }
+            @if (testing()) { <span class="btn-spinner"></span> جارٍ الاختبار... } @else { اختبار الاتصال }
           </button>
         </div>
       </form>
@@ -72,14 +72,14 @@ export class Admin implements OnInit {
   }
   async save() {
     this.saving.set(true);
-    try { const r = await this.api.saveCarrier(this.f); this.carrier.set(r.carrier); this.ok.set(true); this.msg.set('تم الحفظ. شغّل اختبار الاتصال.'); }
+    try { const r = await this.api.saveCarrier(this.f); this.carrier.set(r.carrier); this.ok.set(true); this.msg.set('تم الحفظ. شغّل اختبار الاتصال الآن.'); }
     catch (e) { this.ok.set(false); this.msg.set(errorText(e)); }
     this.saving.set(false);
   }
   async test() {
     this.testing.set(true);
-    try { const r = await this.api.testCarrier(); this.carrier.set(r.carrier); this.ok.set(true); this.msg.set('نجح اختبار الاتصال'); }
-    catch { this.ok.set(false); this.carrier.set((await this.api.carrier()).carrier); this.msg.set('فشل اختبار الاتصال: تأكد من المفتاح'); }
+    try { const r = await this.api.testCarrier(); this.carrier.set(r.carrier); this.ok.set(true); this.msg.set('نجح اختبار الاتصال.'); }
+    catch { this.ok.set(false); this.carrier.set((await this.api.carrier()).carrier); this.msg.set('فشل اختبار الاتصال، تحقق من المفتاح.'); }
     this.testing.set(false);
   }
 }

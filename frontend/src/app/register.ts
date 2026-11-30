@@ -15,7 +15,7 @@ import { Logo } from './brand';
         <span class="barcode"></span>
       </div>
       <h2>سجّل متجرك</h2>
-      <p class="sub">دقيقة واحدة وتبدأ تشحن</p>
+      <p class="sub">دقيقة واحدة وتبدأ الشحن</p>
       <form (ngSubmit)="submit()">
         <label for="name">اسمك</label>
         <input id="name" name="name" [(ngModel)]="f.name" required placeholder="مثال: محمد الغانم" autocomplete="name">
@@ -36,11 +36,11 @@ import { Logo } from './brand';
         }
         <div class="form-actions">
           <button class="btn btn-ink btn-block" [disabled]="busy()">
-            @if (busy()) { <span class="btn-spinner"></span> لحظة... } @else { إنشاء الحساب }
+            @if (busy()) { <span class="btn-spinner"></span> لحظة من فضلك... } @else { إنشاء الحساب }
           </button>
         </div>
       </form>
-      <p class="switch">عندك حساب؟ <a routerLink="/login">دخول</a></p>
+      <p class="switch">هل لديك حساب؟ <a routerLink="/login">دخول</a></p>
     </div>
   </main>`,
 })

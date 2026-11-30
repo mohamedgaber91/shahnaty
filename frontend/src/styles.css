@@ -454,7 +454,7 @@ td .strong { font-weight: 700; font-family: var(--font-mono); font-size: 12.5px;
 
 /* Landing extras */
 .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); border-inline-start: 1px solid var(--line-strong); }
-.more-grid a { display: block; padding: 20px 22px; border-bottom: 1px solid var(--line-strong); border-inline-end: 1px solid var(--line-strong); color: var(--ink); background: transparent; transition: background .2s, transform .2s; }
+.more-grid a { position: relative; display: block; padding-inline-end: 64px !important; padding: 20px 22px; border-bottom: 1px solid var(--line-strong); border-inline-end: 1px solid var(--line-strong); color: var(--ink); background: transparent; transition: background .2s, transform .2s; }
 .more-grid a:hover { background: var(--panel); text-decoration: none; }
 .more-grid a .no { font-family: var(--font-mono); font-size: 12px; color: var(--teal); display: block; }
 .more-grid a b { display: block; font-family: var(--font-display); font-size: 16px; margin: 4px 0 2px; }
@@ -561,3 +561,18 @@ td .strong { font-weight: 700; font-family: var(--font-mono); font-size: 12.5px;
 .pub .note, .pub-sec .note { background: none; border: 0; padding: 0; border-radius: 0; }
 .ledger .stamp { transform: none; font-size: 12px; padding: 2px 10px; }
 .demo-bar { background: var(--ink); color: var(--paper); text-align: center; font-size: 12.5px; padding: 6px 12px; }
+
+/* more-grid: animated arrow on the left (inline-end in RTL) */
+.more-grid a .go { position: absolute; inset-inline-end: 20px; top: 50%; width: 34px; height: 34px; margin-top: -17px; border: 1.5px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--panel); transition: background .2s, border-color .2s, color .2s; }
+.more-grid a .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s ease-in-out infinite; }
+.more-grid a:hover .go { background: var(--ink); border-color: var(--ink); color: #fff; }
+.more-grid a:hover .go svg { animation-duration: .8s; }
+@keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+@media (prefers-reduced-motion: reduce) { .more-grid a .go svg { animation: none; } }
+/* slider controls */
+.slider-bar { padding: 8px 0 28px; }
+.arrows { gap: 10px; }
+.arrow { width: 46px; height: 46px; display: grid; place-items: center; padding: 0; font-size: 0; box-shadow: 2px 2px 0 var(--line-strong); transition: transform .15s, box-shadow .15s, background .15s, color .15s, border-color .15s; }
+.arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.arrow:hover { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 0 0 0 var(--line-strong); transform: translate(2px,2px); }
+.arrow:focus-visible, .dot-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }

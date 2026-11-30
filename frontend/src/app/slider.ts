@@ -91,8 +91,8 @@ import { RouterLink } from '@angular/router';
         }
       </div>
       <div class="arrows">
-        <button class="arrow" aria-label="السابق" (click)="go(i() + 2)">→</button>
-        <button class="arrow" aria-label="التالي" (click)="go(i() + 1)">←</button>
+        <button class="arrow" aria-label="السابق" (click)="go(i() + 2)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="arrow" aria-label="التالي" (click)="go(i() + 1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       </div>
     </div>
   </section>`,

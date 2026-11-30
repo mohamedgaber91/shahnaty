@@ -15,7 +15,7 @@ import { Logo } from './brand';
         <span class="barcode"></span>
       </div>
       <h2>تسجيل الدخول</h2>
-      <p class="sub">ادخل بحسابك وكمّل من فين وقفت</p>
+      <p class="sub">سجّل دخولك لتكمل من حيث توقفت</p>
       <form (ngSubmit)="submit()">
         <label for="email">البريد الإلكتروني</label>
         <input id="email" name="email" type="email" [(ngModel)]="email" required
@@ -31,11 +31,11 @@ import { Logo } from './brand';
         }
         <div class="form-actions">
           <button class="btn btn-ink btn-block" [disabled]="busy()">
-            @if (busy()) { <span class="btn-spinner"></span> لحظة... } @else { دخول }
+            @if (busy()) { <span class="btn-spinner"></span> لحظة من فضلك... } @else { دخول }
           </button>
         </div>
       </form>
-      <p class="switch">أول مرة هنا؟ <a routerLink="/register">سجّل متجرك</a></p>
+      <p class="switch">هل تزورنا لأول مرة؟ <a routerLink="/register">سجّل متجرك</a></p>
     </div>
   </main>`,
 })
