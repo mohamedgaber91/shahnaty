@@ -17,7 +17,7 @@ const goto = async path => { await p.goto(B + path, { waitUntil: 'networkidle0' 
 const nav = async t => { await p.evaluate(t => { [...document.querySelectorAll('.pub-nav a')].find(a => a.textContent.includes(t))?.click() }, t); await sleep(1200); };
 const scrollBy = async (px, ms) => { const steps = Math.max(1, Math.round(ms / 30)); await p.evaluate(async (px, steps) => { const per = px / steps; for (let i = 0; i < steps; i++) { scrollBy(0, per); await new Promise(r => setTimeout(r, 30)); } }, px, steps); };
 const top = async () => { await p.evaluate(() => scrollTo({ top: 0, behavior: 'smooth' })); await sleep(900); };
-const type = async (sel, txt, d = 55) => { await p.click(sel); await p.type(sel, txt, { delay: d }); };
+const type = async (sel, txt, d = 55) => { await p.click(sel, { clickCount: 3 }); await p.type(sel, txt, { delay: d }); };
 
 if (part === 'A') {
   await step('a01', async () => { await goto('/'); });
