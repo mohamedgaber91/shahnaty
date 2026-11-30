@@ -25,6 +25,7 @@ const names: string[][] = [
   ['فاطمة الصباح', 'الفروانية', 'خيطان، شارع 8', 'هدايا'],
   ['يوسف القحطاني', 'الأحمدي', 'الفنطاس، شارع 3', 'كتب'],
 ];
+const freshMine: any[] = [];
 const shipments: any[] = names.map((n, i) => {
   const d = new Date(Date.now() - i * 3.2 * 86400e3);
   return {
@@ -124,13 +125,14 @@ export const demoInterceptor: HttpInterceptorFn = (req, next) => {
   if (path === '/api/me') return ok(isAdmin ? admin : isFresh ? freshMerchant : merchant);
   if (path === '/api/logout') return ok({});
   if (path === '/api/profile' && req.method === 'PUT') { Object.assign(merchant.profile, data); return ok(merchant); }
-  if (path === '/api/shipments' && req.method === 'GET') return ok(isFresh ? [] : shipments);
+  if (path === '/api/shipments' && req.method === 'GET') return ok(isFresh ? freshMine : shipments);
   if (path === '/api/shipments' && req.method === 'POST') {
     const s = {
       id: 200 + shipments.length, reference: `SH-2026-0${50 + shipments.length}`,
       tracking_number: `MOCK000000${50 + shipments.length}`, ...data, status: 'created', created_at: new Date().toISOString(),
     };
     shipments.unshift(s);
+    if (isFresh) freshMine.unshift(s);
     return ok(s, 201);
   }
   const lm = path.match(/^\/api\/shipments\/(\d+)\/label$/);
