@@ -18,11 +18,26 @@ export class Reveal implements OnInit, OnDestroy {
     if (still) { this.el.classList.add('in'); return; }
     const d = Number(this.delay()) || 0;
     if (d) this.el.style.transitionDelay = `${d}ms`;
-    this.io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { this.el.classList.add('in'); this.io?.disconnect(); }
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    const show = () => { this.el.classList.add('in'); this.stop(); };
+    const check = () => { const r = this.el.getBoundingClientRect(); if (r.top < innerHeight - 20 && r.bottom > 0) show(); };
+    this.check = check;
+    this.el.classList.add('pre');
+    this.io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) show(); }, { threshold: 0, rootMargin: '0px 0px -20px 0px' });
     this.io.observe(this.el);
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    // Safety net: never leave content hidden.
+    this.timer = setTimeout(show, 3500);
+    setTimeout(check, 50);
   }
 
-  ngOnDestroy() { this.io?.disconnect(); }
+  private check?: () => void;
+  private timer?: ReturnType<typeof setTimeout>;
+  private stop() {
+    this.io?.disconnect();
+    clearTimeout(this.timer);
+    if (this.check) { removeEventListener('scroll', this.check); removeEventListener('resize', this.check); }
+  }
+
+  ngOnDestroy() { this.stop(); }
 }
