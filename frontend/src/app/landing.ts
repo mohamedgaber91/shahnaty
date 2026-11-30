@@ -1,53 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { HeroSlider } from './slider';
+import { Reveal } from './reveal';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, HeroSlider, Reveal],
   template: `
   <div class="landing">
-    <section class="landing-hero">
-      <div>
-        <span class="hero-kicker">منصة شحن للتجار — الكويت والخليج</span>
-        <h1>شحن متجرك،<br>من <span class="accent">شاشة واحدة.</span></h1>
-        <p class="lead">
-          شحنتي يربط متجرك بشركات الشحن: تنشئ الشحنة، تطبع البوليصة،
-          وتتابع التوصيل. بلا إيميلات، بلا جداول، بلا انتظار على الخط.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-ink" routerLink="/register">سجّل متجرك</a>
-          <a class="hero-link" routerLink="/login">عندك حساب؟ دخول ←</a>
-        </div>
-        <div class="hero-facts">
-          <span><b>بوليصة</b> خلال ثوانٍ من الإنشاء</span>
-          <span><b>رقم تتبع</b> فوري لكل طرد</span>
-          <span><b>تسجيل</b> مجاني</span>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="waybill">
-          <div class="wb-head">
-            <span class="wb-brand">شحنتي</span>
-            <span class="mono" style="font-size:11px;color:var(--ink-3)">SH-2026-041</span>
-          </div>
-          <div class="wb-trk">MOCK00000041</div>
-          <div class="wb-row"><span class="k">إلى</span><span>سارة العتيبي — مدينة الكويت</span></div>
-          <div class="wb-row"><span class="k">من</span><span>متجر اللؤلؤة</span></div>
-          <div class="wb-row"><span class="k">الوزن</span><span class="mono">0.50 kg</span></div>
-          <div class="wb-foot">
-            <span class="barcode"></span>
-            <span class="stamp teal">جاهزة للطباعة</span>
-          </div>
-        </div>
-        <div class="track-card">
-          <span class="track-step done"><span class="dot"></span>تم الإنشاء</span>
-          <span class="track-line"></span>
-          <span class="track-step done"><span class="dot"></span>قيد النقل</span>
-          <span class="track-line"></span>
-          <span class="track-step"><span class="dot"></span>تم التوصيل</span>
-        </div>
-      </div>
-    </section>
+    <app-hero-slider />
 
     <div class="ticker" aria-hidden="true">
       <div class="tape">
@@ -62,26 +22,26 @@ import { RouterLink } from '@angular/router';
       </div>
     </div>
 
-    <section class="landing-section">
+    <section class="landing-section" reveal>
       <div class="sec"><span class="no">01</span><h2>وش يقدم لك؟</h2></div>
       <div class="spec-list">
-        <div class="spec-row">
+        <div class="spec-row" [reveal]="80">
           <span class="no">/01</span>
           <div><h3>بوليصة بضغطة</h3><p>كل شحنة تولّد بوليصتها بمقاس الطباعة الصحيح. تفتح، تطبع، تلصق.</p></div>
           <span class="mark">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/><path d="M9 17h6" stroke-dasharray="2 2"/></svg>
           </span>
         </div>
-        <div class="spec-row">
+        <div class="spec-row" [reveal]="80">
           <span class="no">/02</span>
           <div><h3>رقم تتبع من أول لحظة</h3><p>ما تنتظر رسالة من أحد. الشحنة تنشأ ورقم تتبعها جاهز في نفس الشاشة.</p></div>
           <span class="mark">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
           </span>
         </div>
-        <div class="spec-row">
+        <div class="spec-row" [reveal]="80">
           <span class="no">/03</span>
-          <div><h3>عربي من البداية</h3><p>الواجهة مبنية عربي من يومها الأول — اتجاه، خط، وأرقام — مش ترجمة فوق قالب.</p></div>
+          <div><h3>عربي من البداية</h3><p>الواجهة مبنية عربي من يومها الأول: اتجاه وخط وأرقام، مش ترجمة فوق قالب.</p></div>
           <span class="mark">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 6c0 6 3.5 9.5 8 11M4 6h8"/><path d="M12 6V4"/><path d="M14 20c1.5-3 4-5 6-5.5"/></svg>
           </span>
@@ -89,7 +49,7 @@ import { RouterLink } from '@angular/router';
       </div>
     </section>
 
-    <section class="landing-section">
+    <section class="landing-section" reveal>
       <div class="sec"><span class="no">02</span><h2>كيف تبدأ؟</h2></div>
       <div class="route">
         <div class="stop"><span class="no">01</span><h3>سجّل متجرك</h3><p>اسمك، اسم المتجر، جوالك. دقيقة واحدة وتخلص.</p></div>
@@ -98,20 +58,28 @@ import { RouterLink } from '@angular/router';
       </div>
     </section>
 
-    <div class="landing-cta">
+    <section class="landing-section" reveal>
+      <div class="sec"><span class="no">03</span><h2>اعرف أكثر</h2></div>
+      <div class="more-grid">
+        <a routerLink="/how-it-works"><span class="no">/01</span><b>كيف يعمل</b><small>من التسجيل إلى التسليم، خطوة بخطوة</small></a>
+        <a routerLink="/carriers"><span class="no">/02</span><b>شركات الشحن</b><small>كيف نربط الشركات ومتى تُضاف</small></a>
+        <a routerLink="/track"><span class="no">/03</span><b>تتبّع شحنة</b><small>أدخل رقم التتبع وشوف الحالة</small></a>
+        <a routerLink="/about"><span class="no">/04</span><b>من نحن</b><small>الفكرة وخريطة الطريق</small></a>
+        <a routerLink="/faq"><span class="no">/05</span><b>الأسئلة الشائعة</b><small>أجوبة مباشرة على أكثر ما يُسأل</small></a>
+        <a routerLink="/contact"><span class="no">/06</span><b>تواصل معنا</b><small>للتجار وشركات الشحن</small></a>
+      </div>
+    </section>
+
+    <div class="landing-cta" reveal>
       <div class="cta-block">
         <div>
           <h2>أول شحنة لك أقرب مما تتوقع</h2>
-          <p>التسجيل مجاني، والبوليصة الأولى على بعد دقيقتين.</p>
+          <p>سجّل متجرك، وأنشئ أول شحنة وأطبع بوليصتها في دقائق.</p>
         </div>
         <a class="btn btn-primary" routerLink="/register">ابدأ الآن</a>
       </div>
     </div>
 
-    <footer class="landing-footer">
-      <span class="brand-name">شحنتي</span>
-      <p>منصة تجميع الشحن للتجار — الكويت والخليج</p>
-    </footer>
   </div>
   `,
 })

@@ -2,12 +2,16 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CarrierController;
+use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\ShipmentController;
+use App\Http\Controllers\Api\TrackingController;
 use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:6,1');
+Route::get('/track/{trackingNumber}', [TrackingController::class, 'show'])->middleware('throttle:30,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
