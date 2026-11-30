@@ -9,6 +9,9 @@ import { RouterLink } from '@angular/router';
   <section class="slider" aria-roledescription="carousel" aria-label="نبذة عن شحنتي"
            (mouseenter)="paused = true" (mouseleave)="paused = false"
            (focusin)="paused = true" (focusout)="paused = false">
+    <div class="stage">
+    <button class="arrow nav-prev" aria-label="السابق" (click)="go(i() + 2)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="arrow nav-next" aria-label="التالي" (click)="go(i() + 1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <div class="slides">
 
       <article class="slide" [class.on]="i() === 0" [attr.aria-hidden]="i() !== 0">
@@ -80,6 +83,7 @@ import { RouterLink } from '@angular/router';
         </div>
       </article>
     </div>
+    </div>
 
     <div class="slider-bar">
       <div class="dots" role="tablist">
@@ -89,10 +93,6 @@ import { RouterLink } from '@angular/router';
             <span class="fill" [style.animationDuration.ms]="delay"></span>
           </button>
         }
-      </div>
-      <div class="arrows">
-        <button class="arrow" aria-label="السابق" (click)="go(i() + 2)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button class="arrow" aria-label="التالي" (click)="go(i() + 1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       </div>
     </div>
   </section>`,
