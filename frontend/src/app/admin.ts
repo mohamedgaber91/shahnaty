@@ -6,31 +6,32 @@ import { Api, Carrier, errorText } from './api';
 @Component({
   imports: [FormsModule, DatePipe],
   template: `
-  <main class="page" style="max-width:820px">
+  <main class="page" style="max-width:840px">
+    <div class="page-head">
+      <div class="kicker">لوحة الإدارة</div>
+      <h1>شركة الشحن</h1>
+    </div>
+
     <div class="note">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
       <span>
-        شركة الشحن في هذه المرحلة <b>تجريبية (Mock)</b>. اكتب أي مفتاح يبدأ بـ <code>sandbox_</code> لينجح اختبار الاتصال.
-        عند اختيار الشركة الحقيقية تُضاف لها وصلة تقنية جديدة بنفس الواجهة.
+        شركة الشحن الحالية <b>تجريبية (Mock)</b> — أي مفتاح يبدأ بـ <code>sandbox_</code> ينجح اختباره.
+        لما تختار الشركة الحقيقية، تنضاف لها وصلة تقنية بنفس هذه الواجهة.
       </span>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <span class="card-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8 12 3l10.5 5M12 3v18M4.5 10.2 12 14l7.5-3.8"/><path d="M3 8v8.5L12 21l9-4.5V8" opacity=".4"/></svg>
-        </span>
-        <div><h2>شركة الشحن</h2><p class="sub">الشركة التي تُرسَل لها شحنات التجار</p></div>
-        <span class="shell-spacer" style="background:none;border:0;padding:0"></span>
+    <div class="panel">
+      <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
+        <h2 style="font-size:19px;font-weight:700">الربط الحالي</h2>
         @if (carrier(); as c) {
-          @if (c.is_active) { <span class="badge badge-green">متصلة</span> }
-          @else { <span class="badge badge-red">غير متصلة</span> }
+          @if (c.is_active) { <span class="stamp" style="color:var(--green)">متصلة</span> }
+          @else { <span class="stamp" style="color:var(--stamp)">غير متصلة</span> }
         }
       </div>
 
       @if (carrier(); as c) {
-        <p style="color:var(--ink-2);font-size:13.5px;margin-bottom:4px">
-          <b style="color:var(--navy-800)">{{ c.name }}</b> · النوع: <span class="mono">{{ c.driver }}</span>
+        <p style="color:var(--ink-2);font-size:13.5px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)">
+          <b style="color:var(--ink)">{{ c.name }}</b> · النوع: <span class="mono">{{ c.driver }}</span>
           @if (c.last_tested_at) { · آخر اختبار ناجح: {{ c.last_tested_at | date:'d MMM y، h:mm a' }} }
         </p>
       }
@@ -46,11 +47,11 @@ import { Api, Carrier, errorText } from './api';
           <div class="alert" [class.ok]="ok()" [class.err]="!ok()">{{ msg() }}</div>
         }
         <div class="form-actions">
-          <button class="btn btn-primary" [disabled]="saving()">
+          <button class="btn btn-ink" [disabled]="saving()">
             @if (saving()) { <span class="btn-spinner"></span> حفظ... } @else { حفظ }
           </button>
           <button class="btn btn-ghost" type="button" [disabled]="!carrier() || testing()" (click)="test()">
-            @if (testing()) { <span class="btn-spinner" style="border-color:rgba(11,36,64,.25);border-top-color:var(--navy-800)"></span> جاري الاختبار... } @else { اختبار الاتصال }
+            @if (testing()) { <span class="btn-spinner"></span> جاري الاختبار... } @else { اختبار الاتصال }
           </button>
         </div>
       </form>

@@ -1,25 +1,19 @@
 import { Component, input } from '@angular/core';
 
-/** شحنتي logo mark: a cube parcel inside a rounded tile. */
+/** شحنتي mark: a taped parcel, drawn in line art on an ink tile. */
 @Component({
   selector: 'app-logo',
   template: `
     <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="shahnaty-g" x1="0" y1="0" x2="44" y2="44">
-          <stop offset="0" stop-color="#12b5a5" />
-          <stop offset="1" stop-color="#0d9688" />
-        </linearGradient>
-      </defs>
-      <rect width="44" height="44" rx="12" fill="url(#shahnaty-g)" />
-      <path d="M22 9.5 33 15.75v12.5L22 34.5 11 28.25v-12.5L22 9.5Z"
-            stroke="#fff" stroke-width="2.4" stroke-linejoin="round" />
-      <path d="M22 9.5V22m0 0 11-6.25M22 22 11 15.75"
-            stroke="#fff" stroke-width="2.4" stroke-linejoin="round" />
-      <path d="M27.5 12.4 16.5 18.6" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" />
+      <rect width="44" height="44" rx="11" fill="#10263f" />
+      <path d="M22 10.5 32.5 16v12L22 33.5 11.5 28V16L22 10.5Z"
+            stroke="#2ec4b3" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M11.5 16 22 21.5 32.5 16" stroke="#2ec4b3" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M22 21.5v12" stroke="#2ec4b3" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M17.6 13.2l4.4 2.2v12.1h-2.6v-10Z" fill="#f7f5f0" opacity=".92" />
     </svg>
   `,
 })
 export class Logo {
-  size = input(34);
+  size = input(32);
 }

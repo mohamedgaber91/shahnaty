@@ -57,7 +57,7 @@ const KNOWN_ERRORS: Record<string, string> = {
 
 export function errorText(e: unknown): string {
   const err = (e as { error?: { message?: string; errors?: Record<string, string[]> } })?.error;
-  if (err?.errors) return Object.values(err.errors).flat().join(' ');
+  if (err?.errors) return Object.values(err.errors).flat().map(m => KNOWN_ERRORS[m] ?? m).join(' ');
   const msg = err?.message;
   if (!msg) return 'حدث خطأ، حاول مرة أخرى.';
   if (KNOWN_ERRORS[msg]) return KNOWN_ERRORS[msg];

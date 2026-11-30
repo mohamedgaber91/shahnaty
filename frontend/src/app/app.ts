@@ -10,10 +10,10 @@ import { Logo } from './brand';
     <header class="shell-header">
       <div class="bar">
         <a class="brand-lockup" [routerLink]="api.user() ? (api.user()!.role === 'admin' ? '/admin' : '/dashboard') : '/'">
-          <app-logo [size]="34" />
+          <app-logo [size]="30" />
           <span>
             <span class="brand-name">شحنتي</span>
-            <span class="brand-tag">منصة تجميع الشحن</span>
+            <span class="brand-tag">شحن متجرك من شاشة واحدة</span>
           </span>
         </a>
         @if (api.user(); as u) {
@@ -33,7 +33,8 @@ import { Logo } from './brand';
         } @else {
           <span class="shell-spacer"></span>
           <nav class="shell-nav">
-            <a routerLink="/login">تسجيل الدخول</a>
+            <a routerLink="/login">دخول</a>
+            <a routerLink="/register">حساب جديد</a>
           </nav>
         }
       </div>

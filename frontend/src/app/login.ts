@@ -8,20 +8,14 @@ import { Logo } from './brand';
   imports: [FormsModule, RouterLink, Logo],
   template: `
   <main class="auth-wrap">
-    <aside class="auth-brand">
-      <app-logo [size]="52" />
-      <h1>أهلاً بعودتك</h1>
-      <p class="lead">شحناتك وبوليصاتك ومتجرك في مكان واحد.</p>
-      <div class="auth-points">
-        <div class="auth-point"><span class="tick">✓</span> إنشاء الشحنة والبوليصة في نفس الخطوة</div>
-        <div class="auth-point"><span class="tick">✓</span> أرقام تتبع فورية لكل طرد</div>
-        <div class="auth-point"><span class="tick">✓</span> لوحة عربية سريعة من الجوال والكمبيوتر</div>
+    <div class="auth-frame auth-card">
+      <div class="frame-head">
+        <app-logo [size]="34" />
+        <span class="frame-label">بطاقة دخول</span>
+        <span class="barcode"></span>
       </div>
-    </aside>
-
-    <div class="auth-card">
       <h2>تسجيل الدخول</h2>
-      <p class="sub">ادخل بحسابك لمتابعة شحناتك</p>
+      <p class="sub">ادخل بحسابك وكمّل من فين وقفت</p>
       <form (ngSubmit)="submit()">
         <label for="email">البريد الإلكتروني</label>
         <input id="email" name="email" type="email" [(ngModel)]="email" required
@@ -31,17 +25,17 @@ import { Logo } from './brand';
                placeholder="••••••••" autocomplete="current-password" dir="ltr" style="text-align:end">
         @if (error()) {
           <div class="alert err">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16.5v.01"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16.5v.01"/></svg>
             <span>{{ error() }}</span>
           </div>
         }
         <div class="form-actions">
-          <button class="btn btn-primary btn-block" [disabled]="busy()">
-            @if (busy()) { <span class="btn-spinner"></span> دخول... } @else { دخول }
+          <button class="btn btn-ink btn-block" [disabled]="busy()">
+            @if (busy()) { <span class="btn-spinner"></span> لحظة... } @else { دخول }
           </button>
         </div>
       </form>
-      <p class="switch">تاجر جديد؟ <a routerLink="/register">سجّل متجرك</a></p>
+      <p class="switch">أول مرة هنا؟ <a routerLink="/register">سجّل متجرك</a></p>
     </div>
   </main>`,
 })
