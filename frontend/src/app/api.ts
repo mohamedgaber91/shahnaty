@@ -49,8 +49,19 @@ export class Api {
   testCarrier() { return firstValueFrom(this.http.post<{ ok: boolean; carrier: Carrier }>('/api/admin/carrier/test', {}, this.auth())); }
 }
 
+/** Known English API messages translated to Arabic. */
+const KNOWN_ERRORS: Record<string, string> = {
+  'These credentials do not match our records.': 'بيانات الدخول غير صحيحة.',
+  'Unauthenticated.': 'انتهت الجلسة، سجّل الدخول من جديد.',
+};
+
 export function errorText(e: unknown): string {
   const err = (e as { error?: { message?: string; errors?: Record<string, string[]> } })?.error;
   if (err?.errors) return Object.values(err.errors).flat().join(' ');
-  return err?.message ?? 'حدث خطأ، حاول مرة أخرى.';
+  const msg = err?.message;
+  if (!msg) return 'حدث خطأ، حاول مرة أخرى.';
+  if (KNOWN_ERRORS[msg]) return KNOWN_ERRORS[msg];
+  // Hide raw English server messages behind a clear Arabic fallback.
+  if (!/[\u0600-\u06FF]/.test(msg)) return 'حدث خطأ غير متوقع، حاول مرة أخرى.';
+  return msg;
 }
