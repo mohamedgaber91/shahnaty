@@ -753,3 +753,35 @@ input::placeholder, textarea::placeholder { color: #a99bd0; }
 .ticker { background:#5028a0; }
 .site-footer { background: linear-gradient(180deg,#0d0b1a,#0a0814); color:#b6b1cf; }
 .faq-item, .faq details { }
+
+/* FAQ in Treek style: #8a38f5 boxes, white text */
+.faq { border-top: 0; max-width: 860px; display: grid; gap: 10px; }
+.faq details { border: 0; background: #8a38f5; border-radius: 14px; overflow: hidden; }
+.faq summary { color: #fff; padding: 17px 20px; min-height: 58px; }
+.faq summary .no { color: #f0e9ff; }
+.faq .plus::before, .faq .plus::after { background: #fff; }
+.faq details p { color: #f0e9ff; padding: 0 26px 22px; max-width: none; }
+
+/* Dashboard / inner pages: dark gradient head band, card facts, purple table head */
+.page-head { background: radial-gradient(circle, #4b2b89 0%, #2a1458 40%, #1a0e33 100%); color: #f6f4fc; border-radius: 22px; padding: 26px 28px; }
+.page-head .kicker { color: #927ac5; }
+.page-head h1 { color: #f6f4fc; }
+.page-head p, .page-head .sub { color: #e6def8; }
+.facts { border-block: 0; gap: 12px; }
+.facts .fact { background: rgba(246,244,252,.08); border: 1px solid rgba(185,164,236,.25); border-radius: 16px; padding: 12px 20px; margin: 0; flex: 1 1 140px; }
+.facts .fact:last-child { border-inline-end: 1px solid rgba(185,164,236,.25); }
+.facts .num { color: #f6f4fc; }
+.facts .cap { color: #b9a4ec; }
+th { background: #5028a0; color: #f6f4fc; }
+th:first-child { border-start-start-radius: 12px; } th:last-child { border-start-end-radius: 12px; }
+tbody tr:nth-child(2n) { background: #f6f4fc; }
+.sec .no { color: #5028a0; }
+
+/* Inner page title band (Treek page-hero colors) */
+app-page-hero { display: block; }
+.ph { background: radial-gradient(circle at top, #2a0f4d 0%, #0b0614 70%); border-radius: 24px; padding: 48px 28px; text-align: center; margin-bottom: 28px; }
+.ph h1 { color: #f6f4fc; font-weight: 700; }
+.ph .lead, .ph p { color: #e6def8; margin-inline: auto; max-width: 760px; }
+.ph .hero-kicker { color: #927ac5; }
+.ph .hero-kicker::before, .ph .hero-kicker::after { border-color: #927ac5; }
+.ph { max-width: none; width: 100%; box-sizing: border-box; }
