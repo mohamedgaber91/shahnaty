@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Validate } from './validate';
 import { Router, RouterLink } from '@angular/router';
 import { Api, errorText } from './api';
 import { Logo } from './brand';
 
 @Component({
-  imports: [FormsModule, RouterLink, Logo],
+  imports: [Validate, FormsModule, RouterLink, Logo],
   template: `
   <main class="auth-wrap">
     <div class="auth-frame auth-card">

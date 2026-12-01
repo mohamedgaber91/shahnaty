@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Validate } from './validate';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Api, Tracking, errorText } from './api';
@@ -233,7 +234,7 @@ export class Faq {
 }
 
 @Component({
-  imports: [FormsModule, RouterLink, Reveal, PageHero],
+  imports: [Validate, FormsModule, RouterLink, Reveal, PageHero],
   template: `
   <div class="pub">
     <app-page-hero kicker="تواصل معنا" title="اكتب لنا.">
@@ -314,7 +315,7 @@ const STAGES: { key: string; label: string; note: string }[] = [
 ];
 
 @Component({
-  imports: [FormsModule, RouterLink, DatePipe, PageHero],
+  imports: [Validate, FormsModule, RouterLink, DatePipe, PageHero],
   template: `
   <div class="pub">
     <app-page-hero kicker="تتبّع شحنة" title="أين شحنتي؟">

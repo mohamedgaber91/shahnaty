@@ -1,10 +1,11 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Validate } from './validate';
 import { Api, Carrier, errorText } from './api';
 
 @Component({
-  imports: [FormsModule, DatePipe],
+  imports: [Validate, FormsModule, DatePipe],
   template: `
   <main class="page" style="max-width:840px">
     <div class="page-head">

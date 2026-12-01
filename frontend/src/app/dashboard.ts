@@ -1,6 +1,7 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Validate } from './validate';
 import { Api, Shipment, errorText } from './api';
 
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -13,7 +14,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
 };
 
 @Component({
-  imports: [FormsModule, DatePipe],
+  imports: [Validate, FormsModule, DatePipe],
   template: `
   <main class="page">
     <div class="page-head">
