@@ -54,7 +54,7 @@ import { Reveal } from './reveal';
       <div class="route">
         <div class="stop"><span class="no">01</span><h3>سجّل متجرك</h3><p>اسمك واسم المتجر ورقم جوالك. تنتهي في دقيقة واحدة.</p></div>
         <div class="stop"><span class="no">02</span><h3>أضف الشحنة</h3><p>بيانات المستلم والوزن في نموذج واحد قصير.</p></div>
-        <div class="stop"><span class="no">03</span><h3>اطبع واشحن</h3><p>تظهر البوليصة فوراً، ويبدأ التتبع من لوحتك.</p></div>
+        <div class="stop"><span class="no">03</span><h3>اطبع واشحن</h3><p>تظهر شحنتك في جدولك، وتطبع بوليصتها من هناك ويبدأ التتبع.</p></div>
       </div>
     </section>
 

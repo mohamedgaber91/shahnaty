@@ -38,6 +38,9 @@ const STATUS: Record<string, { label: string; cls: string }> = {
           <div><label for="w">الوزن (كجم)</label><input id="w" name="w" type="number" step="0.01" min="0.01" [(ngModel)]="s.weight_kg" required dir="ltr" style="text-align:end"></div>
           <div><label for="d">المحتوى (اختياري)</label><input id="d" name="d" [(ngModel)]="s.description" placeholder="مثال: ملابس"></div>
         </div>
+        @if (created()) {
+          <div class="alert ok"><span>تم إنشاء الشحنة برقم التتبع {{ created() }}. يمكنك طباعة بوليصتها من جدول شحناتي أدناه.</span></div>
+        }
         @if (error()) {
           <div class="alert err">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16.5v.01"/></svg>
@@ -46,7 +49,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
         }
         <div class="form-actions">
           <button class="btn btn-primary" [disabled]="busy()">
-            @if (busy()) { <span class="btn-spinner"></span> جارٍ الإنشاء... } @else { إنشاء الشحنة وطباعة البوليصة }
+            @if (busy()) { <span class="btn-spinner"></span> جارٍ الإنشاء... } @else { إنشاء الشحنة }
           </button>
         </div>
       </form>
@@ -77,7 +80,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
                 <td>{{ x.recipient_city }}</td>
                 <td>{{ x.created_at | date:'d MMM y' }}</td>
                 <td><span class="pill" [class]="statusCls(x.status)">{{ statusLabel(x.status) }}</span></td>
-                <td><button class="btn btn-ghost btn-sm" (click)="label(x)">البوليصة ←</button></td>
+                <td><button class="btn btn-ghost btn-sm" (click)="label(x)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg> طباعة البوليصة</button></td>
               </tr>
             }
             </tbody>
@@ -114,7 +117,7 @@ export class Dashboard implements OnInit {
   s: any = { recipient_name: '', recipient_phone: '', recipient_city: '', recipient_address: '', weight_kg: 1, description: '' };
   shipments = signal<Shipment[]>([]);
   loading = signal(true);
-  error = signal(''); busy = signal(false);
+  error = signal(''); busy = signal(false); created = signal('');
   profileMsg = signal(''); profileOk = signal(true); savingProfile = signal(false);
 
   ngOnInit() { this.load(); }
@@ -152,11 +155,11 @@ export class Dashboard implements OnInit {
   }
 
   async create() {
-    this.busy.set(true); this.error.set('');
+    this.busy.set(true); this.error.set(''); this.created.set('');
     try {
       const sh = await this.api.createShipment(this.s);
       await this.load();
-      await this.label(sh);
+      this.created.set(sh.tracking_number);
     } catch (e) { this.error.set(errorText(e)); }
     this.busy.set(false);
   }
