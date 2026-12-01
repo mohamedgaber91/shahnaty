@@ -742,3 +742,6 @@ input::placeholder, textarea::placeholder { color: #a99bd0; }
 .faq summary { cursor: pointer; font-weight: 700; font-size: 16px; }
 .faq details p { color: var(--ink-2); margin-top: 10px; font-size: 14px; }
 @media (max-width: 860px) { .show-card { grid-template-columns: 1fr; padding: 24px; } }
+
+.wa-float{position:fixed;bottom:20px;left:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
