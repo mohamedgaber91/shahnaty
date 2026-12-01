@@ -890,3 +890,15 @@ app-page-hero { display: block; }
 .slider .slide.on .slide-copy > *:nth-child(4) { animation-delay: .36s; }
 .slider .slide.on .slide-copy > *:nth-child(5) { animation-delay: .48s; }
 @media (max-width: 760px) { .ctag { font-size: 11px; padding: 5px 10px; } .lp-wb { width: 150px; } }
+
+/* Mobile menu: dark Treek panel with light, readable links */
+@media (max-width: 900px) {
+  .shell-header .pub-nav { background: #1a0a2e; border-bottom: 1px solid rgba(185,164,236,.3); box-shadow: 0 16px 30px rgba(0,0,0,.45); z-index: 80; }
+  .shell-header .pub-nav a { color: #f6f4fc; border-bottom: 1px solid rgba(185,164,236,.18); font-weight: 600; font-size: 16px; opacity: 1; }
+  .shell-header .pub-nav a:hover { color: #fff; background: rgba(146,122,197,.18); }
+  .shell-header .pub-nav a.active { color: #b9a4ec; border-bottom-color: rgba(185,164,236,.18); }
+  .shell-header .pub-nav a.trk { color: #5028a0; background: #f6f4fc; border: 0; border-radius: 26px; padding: 12px; }
+  .shell-header .pub-nav.open { animation: none; }
+  .shell-header .menu-btn { border-color: #b9a4ec; }
+  .shell-header .menu-btn span { background: #f6f4fc; }
+}
