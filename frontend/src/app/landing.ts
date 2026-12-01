@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HeroSlider } from './slider';
 import { Reveal } from './reveal';
@@ -21,6 +21,29 @@ import { Reveal } from './reveal';
         }
       </div>
     </div>
+
+    <section class="partners" aria-label="منصات المتاجر المستهدفة">
+      <h2>منصات نستهدف ربطها</h2>
+      <div class="plogos">
+        @for (n of platforms; track n) { <span>{{ n }}</span> }
+      </div>
+      <small>الربط الفعلي يُضاف على مراحل، ولا نعرض هنا شركاء غير متعاقد معهم.</small>
+    </section>
+
+    <section class="landing-section showcase" reveal>
+      <div class="tabs" role="tablist">
+        @for (t of tabs; track t.k; let i = $index) {
+          <button role="tab" [class.on]="tab() === i" [attr.aria-selected]="tab() === i" (click)="tab.set(i)">{{ t.k }}</button>
+        }
+      </div>
+      <div class="show-card">
+        <div class="show-copy"><h3>{{ tabs[tab()].h }}</h3><p>{{ tabs[tab()].p }}</p></div>
+        <div class="show-mock" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i></div>
+          @for (r of [0, 1, 2, 3]; track r) { <div class="mock-row"><b></b><span></span><em></em></div> }
+        </div>
+      </div>
+    </section>
 
     <section class="landing-section" reveal>
       <div class="sec"><span class="no">01</span><h2>ماذا تقدّم لك شحنتي؟</h2></div>
@@ -70,6 +93,13 @@ import { Reveal } from './reveal';
       </div>
     </section>
 
+    <section class="landing-section faq" reveal>
+      <div class="sec"><span class="no">04</span><h2>الأسئلة الشائعة</h2></div>
+      @for (f of faqs; track f.q) {
+        <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+      }
+    </section>
+
     <div class="landing-cta" reveal>
       <div class="cta-block">
         <div>
@@ -83,4 +113,19 @@ import { Reveal } from './reveal';
   </div>
   `,
 })
-export class Landing {}
+export class Landing {
+  tab = signal(0);
+  platforms = ['سلة', 'زد', 'شوبيفاي', 'ووكومرس', 'أوبن كارت'];
+  tabs = [
+    { k: 'اشحن', h: 'أنشئ الشحنة وطبع بوليصتها', p: 'أدخل بيانات المستلم والوزن مرة واحدة، وتظهر لك البوليصة جاهزة للطباعة مع رقم التتبع.' },
+    { k: 'أدر', h: 'كل شحناتك في جدول واحد', p: 'تابع حالة كل شحنة، وابحث وصفِّ حسب الحالة، وافتح تفاصيلها بنقرة.' },
+    { k: 'تتبع', h: 'تتبّع من رقم واحد', p: 'أنت وعميلك تعرفان أين الشحنة الآن، من الإنشاء إلى التسليم.' },
+    { k: 'حلّل', h: 'أرقام متجرك الشهرية', p: 'عدد الشحنات والمسلَّم منها والمتأخر في آخر ٣٠ يومًا من لوحتك.' },
+  ];
+  faqs = [
+    { q: 'كيف أبدأ؟', a: 'سجّل متجرك بالاسم ورقم الجوال، ثم أنشئ أول شحنة من لوحتك.' },
+    { q: 'كيف أتتبع شحنتي؟', a: 'من صفحة التتبّع أدخل رقم التتبع الذي ظهر لك عند إنشاء الشحنة.' },
+    { q: 'ما شركات الشحن المتاحة؟', a: 'نعرض في صفحة شركات الشحن ما هو مربوط حاليًا وما سيُضاف لاحقًا.' },
+    { q: 'هل الواجهة عربية؟', a: 'نعم، مبنية بالعربية من البداية: الاتجاه والخط والأرقام.' },
+  ];
+}
