@@ -24,28 +24,30 @@ import { Reveal } from './reveal';
 
     <section class="partners" aria-label="منصات المتاجر المستهدفة">
       <h2>منصات نستهدف ربطها</h2>
-      <div class="plogos">
-        @for (n of platforms; track n) { <span>{{ n }}</span> }
-      </div>
+      <div class="plogos"><div class="ptrack">
+        @for (i of [0, 1, 2, 3]; track i) { @for (n of platforms; track n) { <span>{{ n }}</span> } }
+      </div></div>
       <small>الربط الفعلي يُضاف على مراحل، ولا نعرض هنا شركاء غير متعاقد معهم.</small>
     </section>
 
-    <section class="landing-section showcase" reveal>
+    <section class="landing-section showcase sec-how" reveal>
       <div class="tabs" role="tablist">
         @for (t of tabs; track t.k; let i = $index) {
           <button role="tab" [class.on]="tab() === i" [attr.aria-selected]="tab() === i" (click)="tab.set(i)">{{ t.k }}</button>
         }
       </div>
-      <div class="show-card">
-        <div class="show-copy"><h3>{{ tabs[tab()].h }}</h3><p>{{ tabs[tab()].p }}</p></div>
+      @for (cur of [tab()]; track cur) {
+      <div class="show-card swap">
+        <div class="show-copy"><h3>{{ tabs[cur].h }}</h3><p>{{ tabs[cur].p }}</p></div>
         <div class="show-mock" aria-hidden="true">
           <div class="mock-bar"><i></i><i></i><i></i></div>
-          @for (r of [0, 1, 2, 3]; track r) { <div class="mock-row"><b></b><span></span><em></em></div> }
+          @for (r of [0, 1, 2, 3]; track r) { <div class="mock-row" [style.--i]="r"><b></b><span></span><em></em></div> }
         </div>
       </div>
+      }
     </section>
 
-    <section class="landing-section" reveal>
+    <section class="landing-section sec-reels" reveal>
       <div class="sec"><span class="no">01</span><h2>ماذا تقدّم لك شحنتي؟</h2></div>
       <div class="spec-list">
         <div class="spec-row" [reveal]="80">
@@ -72,7 +74,7 @@ import { Reveal } from './reveal';
       </div>
     </section>
 
-    <section class="landing-section" reveal>
+    <section class="landing-section sec-why" reveal>
       <div class="sec"><span class="no">02</span><h2>كيف تبدأ؟</h2></div>
       <div class="route">
         <div class="stop"><span class="no">01</span><h3>سجّل متجرك</h3><p>اسمك واسم المتجر ورقم جوالك. تنتهي في دقيقة واحدة.</p></div>
@@ -81,7 +83,7 @@ import { Reveal } from './reveal';
       </div>
     </section>
 
-    <section class="landing-section" reveal>
+    <section class="landing-section sec-ai" reveal>
       <div class="sec"><span class="no">03</span><h2>اعرف أكثر</h2></div>
       <div class="more-grid">
         <a routerLink="/how-it-works"><span class="no">/01</span><b>كيف يعمل</b><small>من التسجيل إلى التسليم، خطوة بخطوة</small><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></a>
@@ -93,7 +95,7 @@ import { Reveal } from './reveal';
       </div>
     </section>
 
-    <section class="landing-section faq" reveal>
+    <section class="landing-section faq sec-faq" reveal>
       <div class="sec"><span class="no">04</span><h2>الأسئلة الشائعة</h2></div>
       @for (f of faqs; track f.q) {
         <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
