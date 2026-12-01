@@ -22,7 +22,7 @@ export const STATUS: Record<string, { label: string; cls: string }> = {
       <h1>{{ storeName() }}</h1>
       <div class="facts">
         <div class="fact"><div class="num">{{ shipments().length }}</div><div class="cap">إجمالي الشحنات</div></div>
-        <div class="fact"><div class="num">{{ thisMonth() }}</div><div class="cap">هذا الشهر</div></div>
+        <div class="fact"><div class="num">{{ thisMonth() }}</div><div class="cap">آخر 30 يوماً</div></div>
         <div class="fact"><div class="num">{{ count('delivered') }}</div><div class="cap">تم التوصيل</div></div>
         <div class="fact"><div class="num">{{ activeCount() }}</div><div class="cap">قيد التوصيل</div></div>
         <div class="fact"><div class="num">{{ lastRef() }}</div><div class="cap">آخر مرجع</div></div>
@@ -130,11 +130,8 @@ export class Dashboard implements OnInit {
   }
 
   thisMonth(): number {
-    const now = new Date();
-    return this.shipments().filter(x => {
-      const d = new Date(x.created_at);
-      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
-    }).length;
+    const from = Date.now() - 30 * 86400e3;
+    return this.shipments().filter(x => new Date(x.created_at).getTime() >= from).length;
   }
 
   count(st: string): number { return this.shipments().filter(x => x.status === st).length; }
