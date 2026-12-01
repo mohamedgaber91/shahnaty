@@ -902,3 +902,10 @@ app-page-hero { display: block; }
   .shell-header .menu-btn { border-color: #b9a4ec; }
   .shell-header .menu-btn span { background: #f6f4fc; }
 }
+
+/* Mobile: breathing room under the navbar */
+@media (max-width: 900px) {
+  app-page-hero { margin-top: 20px; }
+  main.page { padding-top: 24px; }
+  .landing-section.sec-how { padding-top: 48px; }
+}
