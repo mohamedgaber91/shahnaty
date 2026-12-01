@@ -915,3 +915,28 @@ app-page-hero { display: block; }
 app-page-hero { margin-top: 28px; }
 main.page { padding-top: 28px; }
 .pub-sec:first-of-type, app-page-hero + .pub-sec { margin-top: 0; }
+
+/* Inner pages share Treek's dark full-width page background (same family as home sections) */
+.pub { position: relative; isolation: isolate; padding-bottom: 72px; color: #e6def8; }
+.pub::before { content: ""; position: absolute; z-index: -1; top: -28px; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: radial-gradient(circle at top, #2a0f4d 0%, #0b0614 70%); }
+.pub .ph { background: transparent; border-radius: 0; padding: 36px 0 20px; }
+.pub h2, .pub h3, .pub h1 { color: #f6f4fc; }
+.pub p, .pub li, .pub dd, .pub small, .pub label { color: #e6def8; }
+.pub .no, .pub .hero-kicker { color: #b9a4ec; }
+.pub .sec::after { border-top-color: rgba(185,164,236,.3); }
+.pub a:not(.btn) { color: #b9a4ec; }
+.pub .steps > li, .pub .steps { border-color: rgba(185,164,236,.25); }
+/* light cards keep dark text */
+.pub .panel, .pub .panel *, .pub .cform, .pub .cform *, .pub .track-card, .pub .track-card *, .pub .route:not(.x), .pub .table-wrap, .pub .table-wrap * { color: var(--ink); }
+.pub .panel .btn-primary, .pub .cform .btn-primary, .pub .btn-primary { color: #fff; }
+.pub .faq details, .pub .faq details * { color: #fff; }
+.pub .faq details p { color: #f0e9ff; }
+.pub { --ink: #f6f4fc; --ink-2: #e6def8; --ink-3: #b9a4ec; --line: rgba(185,164,236,.2); --line-strong: rgba(185,164,236,.32); --teal: #b9a4ec; }
+.pub .panel, .pub .cform, .pub .track-card, .pub .table-wrap, .pub .waybill, .pub .alert, .pub .ph-card { --ink: #100820; --ink-2: #2b1b3d; --ink-3: #7c6b90; --line: #e6def8; --line-strong: #cdbbee; --teal: #5028a0; }
+.pub .btn-primary { color: #fff; background: #5028a0; }
+.pub .btn-ghost, .pub .steps .tag { color: #e6def8; border-color: rgba(185,164,236,.5); }
+.pub .panel .btn-ghost, .pub .cform .btn-ghost, .pub .table-wrap .btn-ghost { color: #5028a0; border-color: #5028a0; }
+body:has(.pub) .site-footer { margin-top: 0; }
+.pub .ledger, .pub .ledger * { --ink: #100820; --ink-2: #2b1b3d; --ink-3: #7c6b90; --line: #e6def8; --line-strong: #cdbbee; --teal: #5028a0; color: #100820; }
+.pub .ledger .lrow.head, .pub .ledger .lrow.head * { color: #5028a0; }
+.pub .ledger .stamp { color: #5028a0; }
