@@ -25,13 +25,24 @@ import { RouterLink } from '@angular/router';
           </div>
         </div>
         <div class="slide-art" aria-hidden="true">
-          <div class="waybill">
-            <div class="wb-head"><span class="wb-brand">شحنتي</span><span class="mono" style="font-size:11px;color:var(--ink-3)">SH-2026-041</span></div>
-            <div class="wb-trk">MOCK00000038</div>
-            <div class="wb-row"><span class="k">إلى</span><span>سارة العتيبي، مدينة الكويت</span></div>
-            <div class="wb-row"><span class="k">من</span><span>متجر اللؤلؤة</span></div>
-            <div class="wb-row"><span class="k">الوزن</span><span class="mono">0.50 kg</span></div>
-            <div class="wb-foot"><span class="barcode"></span><span class="stamp teal">جاهزة للطباعة</span></div>
+          <div class="laptop">
+            <span class="ctag t1">شركة شحن (أ)</span>
+            <span class="ctag t2">شركة شحن (ب)</span>
+            <span class="ctag t3">شركة شحن (ج)</span>
+            <div class="lp-screen">
+              <div class="lp-side"><i></i><i></i><i></i><i></i></div>
+              <div class="lp-main">
+                <div class="lp-stats"><b></b><b></b><b></b></div>
+                <div class="lp-rows">
+                  @for (r of [0,1,2,3,4]; track r) { <div class="lp-row" [style.--i]="r"><span></span><span></span><span></span><em></em></div> }
+                </div>
+              </div>
+            </div>
+            <div class="lp-base"></div>
+            <div class="waybill lp-wb">
+              <div class="wb-trk">MOCK00000038</div>
+              <div class="wb-foot"><span class="barcode"></span><span class="stamp teal">جاهزة للطباعة</span></div>
+            </div>
           </div>
         </div>
       </article>

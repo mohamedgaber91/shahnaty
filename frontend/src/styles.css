@@ -867,3 +867,26 @@ app-page-hero { display: block; }
 .sec-why .route .stop .no { color: #b9a4ec; }
 .sec-ai .more-grid a:hover small, .sec-reels .spec-row:hover p { color: #2b1b3d; }
 .sec-ai .more-grid a:hover b, .sec-reels .spec-row:hover h3 { color: #100820; }
+
+/* Hero laptop mockup (own art) with floating carrier tags */
+.laptop { position: relative; width: min(100%, 460px); margin: 0 auto; perspective: 1200px; }
+.lp-screen { display: grid; grid-template-columns: 54px 1fr; gap: 10px; background: #f6f4fc; border: 8px solid #1a0e33; border-bottom-width: 10px; border-radius: 16px 16px 4px 4px; padding: 10px; transform: rotateY(-14deg) rotateX(6deg); box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 0 1px #927ac555; animation: tkrise .9s cubic-bezier(.2,.8,.2,1) both, tkfloat 6s 1s ease-in-out infinite alternate; }
+.lp-side { background: #5028a0; border-radius: 8px; padding: 10px 8px; display: grid; gap: 8px; align-content: start; }
+.lp-side i { height: 8px; border-radius: 4px; background: #b9a4ec; opacity: .8; }
+.lp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.lp-stats b { height: 38px; border-radius: 8px; background: linear-gradient(103deg, #6010ff33, #4b269655); border: 1px solid #927ac577; }
+.lp-row { display: grid; grid-template-columns: 1fr 1fr 1fr 44px; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid #e6def8; animation: tkrise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * .12s + .5s); }
+.lp-row span { height: 8px; border-radius: 4px; background: #d9ccf6; }
+.lp-row em { height: 14px; border-radius: 99px; background: #5028a0; animation: tkpulse 2.4s ease-in-out infinite; }
+.lp-base { height: 12px; margin: 0 -18px; border-radius: 0 0 18px 18px; background: linear-gradient(#3a1670, #1a0e33); box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+.ctag { position: absolute; z-index: 3; padding: 7px 16px; border-radius: 12px; font-weight: 800; font-size: 13px; color: #fff; box-shadow: 0 12px 24px rgba(0,0,0,.4); animation: tkrise .8s cubic-bezier(.2,.8,.2,1) both, tkfloat 4s ease-in-out infinite alternate; }
+.ctag.t1 { top: -14px; left: -10px; background: #5028a0; animation-delay: .6s, 1.4s; }
+.ctag.t2 { top: 38%; right: -22px; background: #8a38f5; animation-delay: .8s, 1s; }
+.ctag.t3 { bottom: 26px; left: -18px; background: #2a1458; border: 1px solid #927ac5; animation-delay: 1s, 1.8s; }
+.lp-wb { position: absolute; z-index: 4; bottom: -8px; right: 6px; width: 190px; padding: 12px 14px; transform: rotate(-4deg); }
+.landing-hero .slide-copy > *, .slider .slide.on .slide-copy > * { animation: tkrise .8s cubic-bezier(.2,.8,.2,1) both; }
+.slider .slide.on .slide-copy > *:nth-child(2) { animation-delay: .12s; }
+.slider .slide.on .slide-copy > *:nth-child(3) { animation-delay: .24s; }
+.slider .slide.on .slide-copy > *:nth-child(4) { animation-delay: .36s; }
+.slider .slide.on .slide-copy > *:nth-child(5) { animation-delay: .48s; }
+@media (max-width: 760px) { .ctag { font-size: 11px; padding: 5px 10px; } .lp-wb { width: 150px; } }
