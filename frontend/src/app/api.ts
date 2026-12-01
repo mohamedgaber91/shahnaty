@@ -8,6 +8,11 @@ export interface Shipment {
   id: number; reference: string; tracking_number: string; recipient_name: string; recipient_phone: string;
   recipient_city: string; recipient_address: string; weight_kg: number; description?: string; status: string; created_at: string;
 }
+export interface Overview {
+  stats: { stores: number; shipments: number; delivered: number; active: number; created: number; cancelled: number };
+  stores: { id: number; store_name: string; owner: string; city: string; shipments: number; delivered: number; last_at: string | null }[];
+  recent: { tracking_number: string; store: string; recipient_city: string; carrier: string; status: string; created_at: string }[];
+}
 export interface Tracking { tracking_number: string; status: string; recipient_city: string; created_at: string; updated_at: string }
 export interface Carrier { id: number; name: string; driver: string; is_active: boolean; last_test_ok: boolean; last_tested_at: string | null; has_credentials: boolean }
 
@@ -47,6 +52,7 @@ export class Api {
   }
   carrier() { return firstValueFrom(this.http.get<{ carrier: Carrier | null; drivers: string[] }>('/api/admin/carrier', this.auth())); }
   saveCarrier(b: Record<string, string>) { return firstValueFrom(this.http.put<{ carrier: Carrier }>('/api/admin/carrier', b, this.auth())); }
+  overview() { return firstValueFrom(this.http.get<Overview>('/api/admin/overview', this.auth())); }
   track(n: string) { return firstValueFrom(this.http.get<Tracking>(`/api/track/${encodeURIComponent(n.trim())}`)); }
   sendContact(b: Record<string, string>) { return firstValueFrom(this.http.post<{ ok: boolean }>('/api/contact', b)); }
   testCarrier() { return firstValueFrom(this.http.post<{ ok: boolean; carrier: Carrier }>('/api/admin/carrier/test', {}, this.auth())); }

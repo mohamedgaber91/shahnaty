@@ -2,16 +2,54 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Validate } from './validate';
-import { Api, Carrier, errorText } from './api';
+import { Api, Carrier, Overview, errorText } from './api';
+import { STATUS } from './dashboard';
 
 @Component({
   imports: [Validate, FormsModule, DatePipe],
   template: `
-  <main class="page" style="max-width:840px">
+  <main class="page" style="max-width:1000px">
     <div class="page-head">
       <div class="kicker">لوحة الإدارة</div>
-      <h1>شركة الشحن</h1>
+      <h1>نظرة عامة</h1>
+      @if (ov(); as o) {
+        <div class="facts">
+          <div class="fact"><div class="num">{{ o.stats.stores }}</div><div class="cap">المتاجر</div></div>
+          <div class="fact"><div class="num">{{ o.stats.shipments }}</div><div class="cap">إجمالي الشحنات</div></div>
+          <div class="fact"><div class="num">{{ o.stats.delivered }}</div><div class="cap">تم التوصيل</div></div>
+          <div class="fact"><div class="num">{{ o.stats.active }}</div><div class="cap">قيد التوصيل</div></div>
+          <div class="fact"><div class="num">{{ o.stats.created }}</div><div class="cap">بانتظار الاستلام</div></div>
+        </div>
+      }
     </div>
+
+    @if (ov(); as o) {
+      <div class="sec"><span class="no">01</span><h2>المتاجر</h2></div>
+      <div class="panel" style="padding-top:10px">
+        <div class="table-wrap"><table>
+          <thead><tr><th>المتجر</th><th>صاحب المتجر</th><th>المدينة</th><th>الشحنات</th><th>تم التوصيل</th><th>آخر شحنة</th></tr></thead>
+          <tbody>
+          @for (s of o.stores; track s.id) {
+            <tr><td><span class="strong">{{ s.store_name }}</span></td><td>{{ s.owner }}</td><td>{{ s.city }}</td><td>{{ s.shipments }}</td><td>{{ s.delivered }}</td><td>@if (s.last_at) { {{ s.last_at | date:'d MMM y' }} } @else { — }</td></tr>
+          }
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="sec"><span class="no">02</span><h2>آخر الشحنات</h2></div>
+      <div class="panel" style="padding-top:10px">
+        <div class="table-wrap"><table>
+          <thead><tr><th>رقم التتبع</th><th>المتجر</th><th>المدينة</th><th>شركة الشحن</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+          <tbody>
+          @for (r of o.recent; track r.tracking_number) {
+            <tr><td><span class="mono">{{ r.tracking_number }}</span></td><td>{{ r.store }}</td><td>{{ r.recipient_city }}</td><td>{{ r.carrier }}</td><td>{{ r.created_at | date:'d MMM y' }}</td>
+            <td><span class="pill" [class]="cls(r.status)">{{ lbl(r.status) }}</span></td></tr>
+          }
+          </tbody>
+        </table></div>
+      </div>
+      <div class="sec"><span class="no">03</span><h2>شركة الشحن</h2></div>
+    }
 
     <div class="note">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
@@ -61,12 +99,16 @@ import { Api, Carrier, errorText } from './api';
 })
 export class Admin implements OnInit {
   private api = inject(Api);
+  ov = signal<Overview | null>(null);
+  lbl(s: string) { return STATUS[s]?.label ?? s; }
+  cls(s: string) { return STATUS[s]?.cls ?? 'pill-grey'; }
   carrier = signal<Carrier | null>(null); drivers = signal<string[]>([]);
   f = { name: '', driver: 'mock', api_key: '' };
   msg = signal(''); ok = signal(false);
   saving = signal(false); testing = signal(false);
 
   async ngOnInit() {
+    this.api.overview().then(o => this.ov.set(o)).catch(() => { /* overview is optional */ });
     const r = await this.api.carrier();
     this.carrier.set(r.carrier); this.drivers.set(r.drivers);
     if (r.carrier) { this.f.name = r.carrier.name; this.f.driver = r.carrier.driver; }

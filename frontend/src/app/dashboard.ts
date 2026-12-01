@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Validate } from './validate';
 import { Api, Shipment, errorText } from './api';
 
-const STATUS: Record<string, { label: string; cls: string }> = {
+export const STATUS: Record<string, { label: string; cls: string }> = {
   created: { label: 'تم الإنشاء', cls: 'pill-teal' },
   picked_up: { label: 'تم الاستلام', cls: 'pill-blue' },
   in_transit: { label: 'قيد النقل', cls: 'pill-blue' },
@@ -23,6 +23,8 @@ const STATUS: Record<string, { label: string; cls: string }> = {
       <div class="facts">
         <div class="fact"><div class="num">{{ shipments().length }}</div><div class="cap">إجمالي الشحنات</div></div>
         <div class="fact"><div class="num">{{ thisMonth() }}</div><div class="cap">هذا الشهر</div></div>
+        <div class="fact"><div class="num">{{ count('delivered') }}</div><div class="cap">تم التوصيل</div></div>
+        <div class="fact"><div class="num">{{ activeCount() }}</div><div class="cap">قيد التوصيل</div></div>
         <div class="fact"><div class="num">{{ lastRef() }}</div><div class="cap">آخر مرجع</div></div>
       </div>
     </div>
@@ -135,6 +137,8 @@ export class Dashboard implements OnInit {
     }).length;
   }
 
+  count(st: string): number { return this.shipments().filter(x => x.status === st).length; }
+  activeCount(): number { return this.shipments().filter(x => ['picked_up', 'in_transit', 'out_for_delivery'].includes(x.status)).length; }
   lastRef(): string { return this.shipments()[0]?.reference ?? '—'; }
 
   statusLabel(st: string): string { return STATUS[st]?.label ?? st; }
