@@ -910,3 +910,8 @@ app-page-hero { display: block; }
   .landing-section.sec-how { padding-top: 48px; }
 }
 @media (max-width: 900px) { app-page-hero + *, .pub-sec:first-child { scroll-margin-top: 24px; } .page-head { margin-top: 4px; } }
+
+/* Top gap under the navbar at every width */
+app-page-hero { margin-top: 28px; }
+main.page { padding-top: 28px; }
+.pub-sec:first-of-type, app-page-hero + .pub-sec { margin-top: 0; }
