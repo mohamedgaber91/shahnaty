@@ -940,3 +940,24 @@ body:has(.pub) .site-footer { margin-top: 0; }
 .pub .ledger, .pub .ledger * { --ink: #100820; --ink-2: #2b1b3d; --ink-3: #7c6b90; --line: #e6def8; --line-strong: #cdbbee; --teal: #5028a0; color: #100820; }
 .pub .ledger .lrow.head, .pub .ledger .lrow.head * { color: #5028a0; }
 .pub .ledger .stamp { color: #5028a0; }
+/* light cards inside dark inner pages: dark text, always */
+.pub .spec-row, .pub .spec-row *, .pub .route, .pub .route *, .pub .pub-cta, .pub .pub-cta *, .pub .stop, .pub .stop * { --ink: #100820; --ink-2: #2b1b3d; --ink-3: #6b5a82; --line: #e6def8; --line-strong: #cdbbee; --teal: #5028a0; }
+.pub .spec-row h3, .pub .route .stop h3, .pub .pub-cta h2 { color: #100820; }
+.pub .spec-row p, .pub .route .stop p, .pub .pub-cta p { color: #2b1b3d; }
+.pub .spec-row .no, .pub .route .stop .no { color: #5028a0; }
+.pub .pub-cta a:not(.btn) { color: #5028a0; }
+.pub .spec-row .mark { color: #5028a0; }
+.pub .hero-kicker { color: #d4c5f7; }
+/* home dark cards: index numbers */
+.sec-reels .spec-row .no, .sec-reels .spec-row .mark { color: #d4c5f7; }
+.sec-why .route .stop .no { color: #d4c5f7; }
+.sec-ai .more-grid a .no { color: #d4c5f7; }
+.sec-ai .more-grid a:hover .no { color: #5028a0; }
+.page-head .kicker { color: #d4c5f7; }
+.fact .cap { color: #d4c5f7; }
+.pill-amber { color: #6e4600; }
+.pill-green { color: #0f5a33; }
+.note, .note span, .note b, .note code, td b, code { --ink-3: #5c4a73; }
+.faq details p { color: #fff; }
+.pub .sec .no, .landing-section .sec .no { color: #e6def8; }
+.faq details p, .pub .faq details p, .landing-section .faq details p { color: #fff !important; }
