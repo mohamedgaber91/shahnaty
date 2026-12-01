@@ -30,7 +30,7 @@ import { STATUS } from './dashboard';
           <thead><tr><th>المتجر</th><th>صاحب المتجر</th><th>المدينة</th><th>الشحنات</th><th>تم التوصيل</th><th>آخر شحنة</th></tr></thead>
           <tbody>
           @for (s of o.stores; track s.id) {
-            <tr><td><span class="strong">{{ s.store_name }}</span></td><td>{{ s.owner }}</td><td>{{ s.city }}</td><td>{{ s.shipments }}</td><td>{{ s.delivered }}</td><td>@if (s.last_at) { {{ s.last_at | date:'d MMM y' }} } @else { — }</td></tr>
+            <tr><td><b style="font-weight:700">{{ s.store_name }}</b></td><td>{{ s.owner }}</td><td>{{ s.city }}</td><td>{{ s.shipments }}</td><td>{{ s.delivered }}</td><td>@if (s.last_at) { {{ s.last_at | date:'d MMM y' }} } @else { — }</td></tr>
           }
           </tbody>
         </table></div>
