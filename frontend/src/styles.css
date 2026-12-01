@@ -862,3 +862,8 @@ app-page-hero { display: block; }
 .site-footer .f-grid a { color: #b6b1cf !important; transition: color .2s, transform .2s; }
 .site-footer .f-grid a:hover { color: #fff !important; transform: translateX(-3px); }
 .site-footer .brand-name { color: #fff !important; }
+.sec-why .route .stop p, .sec-ai .more-grid a small, .sec-reels .spec-row p { color: #e6def8; }
+.sec-why .route .stop h3, .sec-ai .more-grid a b, .sec-reels .spec-row h3 { color: #f6f4fc; }
+.sec-why .route .stop .no { color: #b9a4ec; }
+.sec-ai .more-grid a:hover small, .sec-reels .spec-row:hover p { color: #2b1b3d; }
+.sec-ai .more-grid a:hover b, .sec-reels .spec-row:hover h3 { color: #100820; }
