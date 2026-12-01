@@ -905,7 +905,8 @@ app-page-hero { display: block; }
 
 /* Mobile: breathing room under the navbar */
 @media (max-width: 900px) {
-  app-page-hero { margin-top: 20px; }
-  main.page { padding-top: 24px; }
+  app-page-hero { margin-top: 28px; }
+  main.page { padding-top: 28px; }
   .landing-section.sec-how { padding-top: 48px; }
 }
+@media (max-width: 900px) { app-page-hero + *, .pub-sec:first-child { scroll-margin-top: 24px; } .page-head { margin-top: 4px; } }
