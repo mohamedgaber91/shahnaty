@@ -51,6 +51,18 @@ export class Api {
     return firstValueFrom(this.http.get(`/api/shipments/${id}/label`, { ...this.auth(), responseType: 'text' }));
   }
   carrier() { return firstValueFrom(this.http.get<{ carrier: Carrier | null; drivers: string[] }>('/api/admin/carrier', this.auth())); }
+  async carriers(): Promise<{ carriers: Carrier[]; drivers: string[] }> {
+    try { return await firstValueFrom(this.http.get<{ carriers: Carrier[]; drivers: string[] }>('/api/admin/carriers', this.auth())); }
+    catch { const r = await this.carrier(); return { carriers: r.carrier ? [r.carrier] : [], drivers: r.drivers }; }
+  }
+  async addCarrier(b: Record<string, string>): Promise<Carrier> {
+    try { return (await firstValueFrom(this.http.post<{ carrier: Carrier }>('/api/admin/carriers', b, this.auth()))).carrier; }
+    catch (e) { if ((e as { status?: number }).status !== 404) throw e; return (await this.saveCarrier(b)).carrier; }
+  }
+  async testCarrierById(id: number): Promise<Carrier> {
+    try { return (await firstValueFrom(this.http.post<{ ok: boolean; carrier: Carrier }>(`/api/admin/carriers/${id}/test`, {}, this.auth()))).carrier; }
+    catch (e) { if ((e as { status?: number }).status !== 404) throw e; return (await this.testCarrier()).carrier; }
+  }
   saveCarrier(b: Record<string, string>) { return firstValueFrom(this.http.put<{ carrier: Carrier }>('/api/admin/carrier', b, this.auth())); }
   overview() { return firstValueFrom(this.http.get<Overview>('/api/admin/overview', this.auth())); }
   track(n: string) { return firstValueFrom(this.http.get<Tracking>(`/api/track/${encodeURIComponent(n.trim())}`)); }

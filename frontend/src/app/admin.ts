@@ -2,11 +2,12 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Validate } from './validate';
+import { Modal } from './modal';
 import { Api, Carrier, Overview, errorText } from './api';
 import { STATUS } from './dashboard';
 
 @Component({
-  imports: [Validate, FormsModule, DatePipe],
+  imports: [Modal, Validate, FormsModule, DatePipe],
   template: `
   <main class="page" style="max-width:1000px">
     <div class="page-head">
@@ -54,47 +55,57 @@ import { STATUS } from './dashboard';
     <div class="note">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
       <span>
-        شركة الشحن الحالية <b>تجريبية (Mock)</b> — أي مفتاح يبدأ بـ <code>sandbox_</code> ينجح اختباره.
+        شركات الشحن الحالية <b>تجريبية (Mock)</b> — أي مفتاح يبدأ بـ <code>sandbox_</code> ينجح اختباره.
         عند اختيار الشركة الحقيقية، يُضاف لها موصّل تقني يعمل بالواجهة نفسها.
       </span>
     </div>
 
-    <div class="panel">
-      <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
-        <h2 style="font-size:19px;font-weight:700">الربط الحالي</h2>
-        @if (carrier(); as c) {
-          @if (c.is_active) { <span class="stamp" style="color:var(--green)">متصلة</span> }
-          @else { <span class="stamp" style="color:var(--stamp)">غير متصلة</span> }
-        }
-      </div>
-
-      @if (carrier(); as c) {
-        <p style="color:var(--ink-2);font-size:13.5px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)">
-          <b style="color:var(--ink)">{{ c.name }}</b> · النوع: <span class="mono">{{ c.driver }}</span>
-          @if (c.last_tested_at) { · آخر اختبار ناجح: {{ c.last_tested_at | date:'d MMM y، h:mm a' }} }
-        </p>
+    <div class="sec" style="margin-top:22px"><span class="no">@if (ov()) { 03 } @else { 01 }</span><h2>شركات الشحن</h2>
+      <button class="btn btn-primary btn-sm sec-btn" type="button" (click)="openAdd()">+ إضافة شركة شحن جديدة</button></div>
+    @if (msg()) { <div class="alert" [class.ok]="ok()" [class.err]="!ok()">{{ msg() }}</div> }
+    <div class="panel" style="padding-top:10px">
+      @if (carriers().length === 0) {
+        <div class="empty"><span class="barcode"></span><h3>لا توجد شركات شحن بعد</h3><p>أضف أول شركة شحن لتبدأ الربط.</p>
+          <button class="btn btn-primary btn-sm" type="button" (click)="openAdd()">+ إضافة شركة شحن جديدة</button></div>
+      } @else {
+        <div class="table-wrap"><table>
+          <thead><tr><th>الشركة</th><th>النوع</th><th>الحالة</th><th>آخر اختبار</th><th></th></tr></thead>
+          <tbody>
+          @for (c of carriers(); track c.id) {
+            <tr>
+              <td><b style="font-weight:700">{{ c.name }}</b></td>
+              <td><span class="mono">{{ c.driver }}</span></td>
+              <td>@if (c.is_active) { <span class="pill pill-green">متصلة</span> } @else { <span class="pill pill-red">غير متصلة</span> }</td>
+              <td>@if (c.last_tested_at) { {{ c.last_tested_at | date:'d MMM y، h:mm a' }} } @else { لم تُختبر بعد }</td>
+              <td><button class="btn btn-ghost btn-sm" type="button" [disabled]="testingId() === c.id" (click)="test(c)">
+                @if (testingId() === c.id) { <span class="btn-spinner"></span> جارٍ الاختبار... } @else { اختبار الاتصال }
+              </button></td>
+            </tr>
+          }
+          </tbody>
+        </table></div>
       }
-
-      <form (ngSubmit)="save()">
-        <div class="grid">
-          <div><label for="n">اسم الشركة</label><input id="n" name="n" [(ngModel)]="f.name" required placeholder="مثال: شركة الخليج للشحن"></div>
-          <div><label for="dr">النوع</label>
-            <select id="dr" name="dr" [(ngModel)]="f.driver">@for (d of drivers(); track d) { <option [value]="d">{{ d }}</option> }</select></div>
-          <div><label for="k">مفتاح الـAPI</label><input id="k" name="k" type="password" [(ngModel)]="f.api_key" required placeholder="sandbox_..." dir="ltr" style="text-align:end"></div>
-        </div>
-        @if (msg()) {
-          <div class="alert" [class.ok]="ok()" [class.err]="!ok()">{{ msg() }}</div>
-        }
-        <div class="form-actions">
-          <button class="btn btn-ink" [disabled]="saving()">
-            @if (saving()) { <span class="btn-spinner"></span> حفظ... } @else { حفظ }
-          </button>
-          <button class="btn btn-ghost" type="button" [disabled]="!carrier() || testing()" (click)="test()">
-            @if (testing()) { <span class="btn-spinner"></span> جارٍ الاختبار... } @else { اختبار الاتصال }
-          </button>
-        </div>
-      </form>
     </div>
+
+    @if (showAdd()) {
+      <app-modal heading="إضافة شركة شحن جديدة" (closed)="showAdd.set(false)">
+        <form (ngSubmit)="save()">
+          <div class="grid">
+            <div><label for="n">اسم الشركة</label><input id="n" name="n" [(ngModel)]="f.name" required placeholder="مثال: شركة الخليج للشحن"></div>
+            <div><label for="dr">النوع</label>
+              <select id="dr" name="dr" [(ngModel)]="f.driver">@for (d of drivers(); track d) { <option [value]="d">{{ d }}</option> }</select></div>
+            <div><label for="k">مفتاح الـAPI</label><input id="k" name="k" type="password" [(ngModel)]="f.api_key" required placeholder="sandbox_..." dir="ltr" style="text-align:end"></div>
+          </div>
+          @if (formErr()) { <div class="alert err">{{ formErr() }}</div> }
+          <div class="form-actions">
+            <button class="btn btn-primary" [disabled]="saving()">
+              @if (saving()) { <span class="btn-spinner"></span> حفظ... } @else { إضافة الشركة }
+            </button>
+            <button class="btn btn-ghost" type="button" (click)="showAdd.set(false)">إلغاء</button>
+          </div>
+        </form>
+      </app-modal>
+    }
   </main>`,
 })
 export class Admin implements OnInit {
@@ -102,27 +113,33 @@ export class Admin implements OnInit {
   ov = signal<Overview | null>(null);
   lbl(s: string) { return STATUS[s]?.label ?? s; }
   cls(s: string) { return STATUS[s]?.cls ?? 'pill-grey'; }
-  carrier = signal<Carrier | null>(null); drivers = signal<string[]>([]);
+  carriers = signal<Carrier[]>([]); drivers = signal<string[]>(['mock']);
   f = { name: '', driver: 'mock', api_key: '' };
-  msg = signal(''); ok = signal(false);
-  saving = signal(false); testing = signal(false);
+  msg = signal(''); ok = signal(false); formErr = signal('');
+  showAdd = signal(false); saving = signal(false); testingId = signal(0);
 
   async ngOnInit() {
     this.api.overview().then(o => this.ov.set(o)).catch(() => { /* overview is optional */ });
-    const r = await this.api.carrier();
-    this.carrier.set(r.carrier); this.drivers.set(r.drivers);
-    if (r.carrier) { this.f.name = r.carrier.name; this.f.driver = r.carrier.driver; }
+    const r = await this.api.carriers();
+    this.carriers.set(r.carriers); if (r.drivers.length) this.drivers.set(r.drivers);
   }
+  openAdd() { this.f = { name: '', driver: this.drivers()[0] ?? 'mock', api_key: '' }; this.formErr.set(''); this.showAdd.set(true); }
   async save() {
-    this.saving.set(true);
-    try { const r = await this.api.saveCarrier(this.f); this.carrier.set(r.carrier); this.ok.set(true); this.msg.set('تم الحفظ. شغّل اختبار الاتصال الآن.'); }
-    catch (e) { this.ok.set(false); this.msg.set(errorText(e)); }
+    this.saving.set(true); this.formErr.set('');
+    try {
+      const c = await this.api.addCarrier(this.f);
+      const list = (await this.api.carriers()).carriers;
+      this.carriers.set(list.length ? list : [c]);
+      this.ok.set(true); this.msg.set(`تمت إضافة «${c.name}». شغّل اختبار الاتصال من الجدول.`); this.showAdd.set(false);
+    } catch (e) { this.formErr.set(errorText(e)); }
     this.saving.set(false);
   }
-  async test() {
-    this.testing.set(true);
-    try { const r = await this.api.testCarrier(); this.carrier.set(r.carrier); this.ok.set(true); this.msg.set('نجح اختبار الاتصال.'); }
-    catch { this.ok.set(false); this.carrier.set((await this.api.carrier()).carrier); this.msg.set('فشل اختبار الاتصال، تحقق من المفتاح.'); }
-    this.testing.set(false);
+  async test(c: Carrier) {
+    this.testingId.set(c.id); this.msg.set('');
+    try {
+      const u = await this.api.testCarrierById(c.id);
+      this.carriers.update(l => l.map(x => x.id === c.id ? u : x)); this.ok.set(true); this.msg.set(`نجح اختبار الاتصال مع «${c.name}».`);
+    } catch { this.ok.set(false); this.msg.set(`فشل اختبار الاتصال مع «${c.name}»، تحقق من المفتاح.`); }
+    this.testingId.set(0);
   }
 }

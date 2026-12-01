@@ -83,10 +83,13 @@ for (const st of stores) {
 shipments.sort((a, b) => b.created_at.localeCompare(a.created_at));
 let nextNo = 5000;
 
+let carrierSeq = 4;
 let carrier = {
   id: 1, name: 'شركة الخليج للشحن', driver: 'mock', is_active: true,
   last_test_ok: true, last_tested_at: new Date(Date.now() - 86400e3).toISOString(), has_credentials: true,
 };
+
+const carrierList: any[] = carriers.map((nm, i) => ({ id: i + 1, name: nm, driver: 'mock', is_active: true, last_test_ok: true, last_tested_at: new Date(Date.now() - (i + 1) * 86400e3 * 1.3).toISOString(), has_credentials: true }));
 
 function bars(trk: string) {
   return [...trk].map((c: string) => `<i style="width:${(c.charCodeAt(0) % 4) + 1}px"></i>`).join('');
@@ -202,6 +205,16 @@ export const demoInterceptor: HttpInterceptorFn = (req, next) => {
   }
   const lm = path.match(/^\/api\/shipments\/(\d+)\/label$/);
   if (lm) return ok(labelHtml(shipments.find(x => x.id === +lm[1]) ?? shipments[0]));
+  if (path === '/api/admin/carriers' && req.method === 'GET') return ok({ carriers: carrierList, drivers: ['mock'] });
+  if (path === '/api/admin/carriers' && req.method === 'POST') {
+    const c = { id: carrierSeq++, name: data['name'], driver: data['driver'] ?? 'mock', is_active: false, last_test_ok: false, last_tested_at: null, has_credentials: true };
+    carrierList.push(c); return ok({ carrier: c }, 201);
+  }
+  const ct = path.match(/^\/api\/admin\/carriers\/(\d+)\/test$/);
+  if (ct && req.method === 'POST') {
+    const c = carrierList.find(x => x.id === +ct[1]); if (!c) return fail(404, { message: 'not found' }, u);
+    Object.assign(c, { is_active: true, last_test_ok: true, last_tested_at: new Date().toISOString() }); return ok({ ok: true, carrier: c });
+  }
   if (path === '/api/admin/carrier' && req.method === 'GET') return ok({ carrier, drivers: ['mock'] });
   if (path === '/api/admin/carrier' && req.method === 'PUT') { carrier = { ...carrier, name: data['name'], driver: data['driver'], has_credentials: true }; return ok({ carrier }); }
   if (path === '/api/admin/carrier/test' && req.method === 'POST') {
