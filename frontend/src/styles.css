@@ -961,3 +961,41 @@ body:has(.pub) .site-footer { margin-top: 0; }
 .faq details p { color: #fff; }
 .pub .sec .no, .landing-section .sec .no { color: #e6def8; }
 .faq details p, .pub .faq details p, .landing-section .faq details p { color: #fff !important; }
+/* === Treek surfaces on public pages: no white cards (Treek has white only for buttons and tracking/price results) === */
+.pub .panel, .pub .cform, .pub .ledger, .pub .spec-row, .pub .route, .pub .pub-cta, .pub .table-wrap {
+  background: linear-gradient(103.33deg, #6010ff33 2.12%, #4b269633 97.88%) !important;
+  border: 1px solid #898989 !important; border-radius: 8px !important; box-shadow: none !important;
+}
+.pub .panel, .pub .panel *, .pub .cform, .pub .cform *, .pub .ledger, .pub .ledger *, .pub .spec-row, .pub .spec-row *, .pub .route, .pub .route *, .pub .pub-cta, .pub .pub-cta *, .pub .table-wrap, .pub .table-wrap * {
+  --ink: #f6f4fc; --ink-2: #e6def8; --ink-3: #b9a4ec; --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.22); --teal: #b9a4ec;
+}
+.pub .panel, .pub .cform, .pub .ledger, .pub .spec-row, .pub .route, .pub .pub-cta, .pub .table-wrap { color: #f6f4fc; }
+.pub .ledger *, .pub .ledger .lrow, .pub .ledger b, .pub .ledger span { color: #e6def8; }
+.pub .ledger b, .pub .ledger .lrow b { color: #f6f4fc; }
+.pub .ledger .lrow.head, .pub .ledger .lrow.head * { color: #b9a4ec; background: #ffffff0d; }
+.pub .ledger .lrow { border-color: rgba(255,255,255,.14) !important; }
+.pub .ledger .stamp, .pub .ledger .stamp.muted { color: #e6def8; border-color: rgba(185,164,236,.6); background: transparent; }
+.pub .spec-row h3, .pub .route .stop h3, .pub .pub-cta h2, .pub .panel h3, .pub .cform h3 { color: #f6f4fc; }
+.pub .spec-row p, .pub .route .stop p, .pub .pub-cta p { color: #e6def8; }
+.pub .spec-row .no, .pub .route .stop .no, .pub .spec-row .mark { color: #b9a4ec; }
+.pub .spec-row:hover { background: #f6f4fc !important; }
+.pub .spec-row:hover h3 { color: #5028a0; } .pub .spec-row:hover p { color: #080410; } .pub .spec-row:hover .no, .pub .spec-row:hover .mark { color: #5028a0; }
+.pub .pub-cta a:not(.btn) { color: #b9a4ec; }
+.pub .route .stop + .stop { border-color: rgba(185,164,236,.4); }
+/* form fields: Treek --tk-input */
+.pub input, .pub select, .pub textarea { background: #5a2ca0 !important; color: #fff !important; border: 0 !important; border-radius: 5px; box-shadow: inset 0 0 0 1px #ffffff0d; }
+.pub input::placeholder, .pub textarea::placeholder { color: #f6f4fc; opacity: .8; }
+.pub input:focus, .pub select:focus, .pub textarea:focus { box-shadow: 0 0 0 3px #ffffff14, inset 0 0 0 1px #ffffff1f; outline: none; }
+.pub select option { background: #2a0f4d; color: #fff; }
+.pub label, .pub .cform label, .pub .cform .lbl { color: #fff; }
+.pub .field-err { color: #ffd5d5; }
+/* white buttons like Treek */
+.pub .btn-primary, .pub .btn-ink { background: #fff !important; color: #5a2ca0 !important; border: 0 !important; border-radius: 14px; box-shadow: 0 10px 25px #5a2ca059; font-weight: 700; }
+.pub .btn-primary *, .pub .btn-ink * { color: #5a2ca0 !important; }
+/* tracking result is white in Treek too */
+.pub .result { background: #fff; color: #1a0b2e; border-radius: 18px; box-shadow: 0 18px 40px #0a041438; border: 0; }
+.pub .result, .pub .result * { --ink: #1a0b2e; --ink-2: #2b1b3d; --ink-3: #7c6b90; --line: #eee7f8; --line-strong: #e0d4f5; --teal: #5028a0; }
+.pub .result b, .pub .result small, .pub .result li, .pub .result span, .pub .result div { color: #2b1b3d; }
+.pub .result small { color: #7c6b90; }
+.pub .alert { background: #ffffff0d; border: 1px solid #ffffff24; color: #ffd5d5; }
+.pub .alert * { color: #ffd5d5; }
